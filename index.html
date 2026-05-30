@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Play Kids - Learn. Play. Grow. (Premium Preschool)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playful & Professional Combination -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandPurple: '#4B3CC4',
+                        brandBlue: '#35B8FF',
+                        brandRed: '#FF4D5A',
+                        brandYellow: '#FFB22C',
+                        brandCream: '#FAF9F6',
+                        brandBgLight: '#F5F6FC',
+                        brandLavender: '#EEF1FF',
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 99px;
+            border: 2px solid #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4B3CC4;
+        }
+
+        /* Fluid Morphing Blobs for Aesthetic Depth */
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 30% / 50% 60% 30% 60%; }
+        }
+        .animate-morph {
+            animation: morph 12s ease-in-out infinite;
+        }
+
+        /* Physics Floating Animations for Playful Elements */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(4deg); }
+        }
+        .animate-float-slow {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+
+        @keyframes float-reverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-4deg); }
+        }
+        .animate-float-reverse {
+            animation: float-reverse 7s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(75, 60, 196, 0.15); }
+            50% { transform: scale(1.03); box-shadow: 0 10px 30px rgba(75, 60, 196, 0.35); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 3.5s infinite;
+        }
+
+        /* Scroll Reveal Transitions */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* moved inline transition delays to utility classes */
+        .reveal-delay-200 {
+            transition-delay: 200ms;
+        }
+
+        /* Inline styles moved to CSS */
+        .form-card-delay {
+            transition-delay: 200ms;
+        }
+
+        .step-delay-50 {
+            transition-delay: 50ms;
+        }
+
+        .step-delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .step-delay-150 {
+            transition-delay: 150ms;
+        }
+
+        .step-delay-200 {
+            transition-delay: 200ms;
+        }
+        .reveal-delay-100 {
+            transition-delay: 100ms;
+        }
+        .reveal-delay-50 {
+            transition-delay: 50ms;
+        }
+        .animate-morph-delay-3s {
+            animation-delay: 3s;
+        }
+        .animate-morph-delay-6s {
+            animation-delay: 6s;
+        }
+
+        /* Custom Interactive Drag sticker rules */
+        .sticker {
+            transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+            touch-action: none;
+        }
+        .sticker:active {
+            transform: scale(1.2) rotate(8deg);
+            cursor: grabbing;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            -webkit-backdrop-filter: blur(12px); /* Safari 9+, iOS 9+ */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Bubble Particle Canvas */
+        #bubble-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="bg-brandCream text-slate-800 transition-colors duration-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- Background morph blobs -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-[8%] left-[-8%] w-[600px] h-[600px] bg-brandPurple/5 rounded-full filter blur-[100px] animate-morph"></div>
+        <div class="absolute top-[42%] right-[-12%] w-[700px] h-[700px] bg-brandBlue/5 rounded-full filter blur-[120px] animate-morph animate-morph-delay-3s"></div>
+        <div class="absolute top-[78%] left-[-6%] w-[500px] h-[500px] bg-brandRed/5 rounded-full filter blur-[100px] animate-morph animate-morph-delay-6s"></div>
+    </div>
+
+    <!-- ==================================
+        STICKY PLAYFUL NAVBAR
+        ================================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-slate-100/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand logo group -->
+                <a href="#home" class="flex items-center space-x-3 group">
+    <div class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-md border-2 border-brandPurple/20 p-1 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
+
+        <img src="WhatsApp Image 2026-05-28 at 5.43.26 PM.jpeg"
+             alt="School Logo"
+             class="w-full h-full object-cover">
+
+    </div>
+
+    <div>
+        <span class="text-lg font-black tracking-tight text-brandPurple block leading-none">
+            R Play Kids
+        </span>
+        <span class="text-[9px] tracking-wider uppercase text-brandRed block mt-1 font-extrabold">
+            Learn • Play • Grow
+        </span>
+    </div>
+</a>
+
+                <!-- Desktop Menu Links with orange indicator bar below -->
+                <div class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                    <a href="#home" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Home</a>
+                    <a href="#about" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">About Us</a>
+                    <a href="#admissions" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Admissions</a>
+                    <a href="#facilities" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Facilities</a>
+                    <a href="#activities" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Activities</a>
+                    <a href="#gallery" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Gallery</a>
+                    <a href="#teachers" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Teachers</a>
+                    <a href="#testimonials" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Testimonials</a>
+                    <a href="#contact" class="text-xs font-bold text-slate-600 hover:text-brandPurple transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2.5px] after:bg-brandPurple after:transition-all hover:after:w-full">Contact Us</a>
+                </div>
+
+                <div class="hidden lg:flex items-center">
+                    <a href="#enrol" class="px-6 py-3 rounded-full text-xs text-white font-black bg-brandPurple hover:bg-[#3d31aa] active:scale-95 transition-all shadow-md animate-pulse-glow">
+                        Enrol Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu toggler -->
+                <div class="flex items-center lg:hidden">
+                    <button onclick="toggleMobileMenu()" title="Open menu" aria-label="Open menu" class="p-2.5 text-slate-700 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer menu -->
+        <div id="mobileDrawer" class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 px-4 py-5 space-y-2 shadow-xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">About Us</a>
+            <a href="#admissions" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Admissions</a>
+            <a href="#facilities" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Facilities</a>
+            <a href="#activities" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Activities</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Gallery</a>
+            <a href="#teachers" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Teachers</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Testimonials</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-[#EEF1FF] hover:text-brandPurple transition-all">Contact Us</a>
+            <div class="pt-3 border-t border-slate-100">
+                <a href="#enrol" onclick="toggleMobileMenu()" class="block w-full text-center py-3.5 rounded-xl text-white font-extrabold bg-brandPurple text-xs shadow-md">Enrol Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Global Message system -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 max-w-sm bg-slate-900/95 text-white rounded-2xl p-4 shadow-2xl border border-indigo-400 flex items-center space-x-3 hidden transition-all duration-300 transform translate-y-10">
+        <span class="text-amber-400"><i class="fa-solid fa-wand-magic-sparkles text-xl animate-pulse"></i></span>
+        <span id="toast-msg" class="text-xs font-black leading-relaxed"></span>
+    </div>
+
+    <!-- Celebration Confetti Overlays -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- ==================================
+        1. HERO SECTION (image_5af9bd.png)
+        ================================== -->
+    <section id="home" class="relative pt-36 pb-20 overflow-hidden min-h-[95vh] flex items-center">
+        <!-- Interactive Canvas for Bubbles -->
+        <canvas id="bubble-canvas"></canvas>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column text -->
+                <div class="lg:col-span-5 space-y-6 reveal active">
+                    <span class="inline-block px-4.5 py-2 rounded-full text-[10px] font-black uppercase bg-[#EEF1FF] text-brandPurple tracking-wider shadow-xs animate-bounce">
+                        Welcome to R Play Kids
+                    </span>
+                    <h1 class="text-7xl sm:text-[90px] font-black tracking-tight leading-[0.92] select-none">
+                        <span class="block text-brandPurple">Learn.</span>
+                        <span class="block text-brandBlue">Play.</span>
+                        <span class="block text-brandRed">Grow.</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed font-bold">
+                        A happy place to play, learn and grow together.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#about" class="px-8 py-4 rounded-full text-xs text-white font-black bg-brandPurple hover:bg-[#342da0] active:scale-95 transition-all shadow-lg shadow-brandPurple/20 flex items-center space-x-2 group">
+                            <span>Discover More</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                        </a>
+                        <button onclick="playHeroVideo()" class="px-8 py-4 rounded-full text-xs font-black border border-neutral-200 bg-white text-slate-800 hover:bg-neutral-50 hover:border-brandRed active:scale-95 transition-all flex items-center space-x-2 shadow-sm">
+                            <i class="fa-solid fa-play text-brandRed animate-pulse"></i>
+                            <span>Watch Video</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column Picture Frame deck -->
+                <div class="lg:col-span-7 relative flex justify-center reveal active delay-200">
+                    <!-- Floating cute gold star -->
+                    <div class="absolute top-4 left-10 text-3xl text-brandYellow animate-float-slow select-none">⭐</div>
+                    
+                    <div class="relative w-full max-w-lg aspect-[1.6/1] rounded-[36px] overflow-hidden border-4 border-white shadow-2xl bg-slate-100 group">
+                        <!-- Forest background illustration style landscape -->
+                        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=900&auto=format&fit=crop&q=80" alt="Beautiful landscape backdrop" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-indigo-950/15 flex items-center justify-center">
+                            <div onclick="playHeroVideo()" class="w-16 h-16 bg-white/95 backdrop-blur-xs rounded-full flex items-center justify-center shadow-2xl hover:scale-110 hover:bg-brandPurple hover:text-white cursor-pointer transition-all duration-300 group">
+                                <i class="fa-solid fa-play text-brandPurple text-xl ml-1 group-hover:text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating cute purple star -->
+                    <div class="absolute bottom-4 right-10 text-3xl text-brandBlue animate-float-reverse select-none">✨</div>
+                </div>
+            </div>
+
+            <!-- Bottom White Rounded Card (4 Columns) -->
+            <div class="mt-20 bg-white rounded-[32px] border border-neutral-100 p-8 shadow-2xl shadow-indigo-950/5 reveal">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Learn -->
+                    <div class="flex flex-col items-center text-center space-y-2.5 group cursor-default">
+                        <div class="w-14 h-14 rounded-full bg-brandPurple/10 text-brandPurple flex items-center justify-center text-lg shadow-sm group-hover:scale-110 group-hover:bg-brandPurple group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h4 class="font-extrabold text-xs text-slate-900 leading-none group-hover:text-brandPurple transition-colors">Learn</h4>
+                        <p class="text-[10px] text-slate-400 font-bold leading-relaxed">Hands-on learning for bright minds.</p>
+                    </div>
+                    <!-- Play -->
+                    <div class="flex flex-col items-center text-center space-y-2.5 group cursor-default">
+                        <div class="w-14 h-14 rounded-full bg-[#E5F7FF] text-brandBlue flex items-center justify-center text-lg shadow-sm group-hover:scale-110 group-hover:bg-brandBlue group-hover:text-white transition-all duration-300">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </div>
+                        <h4 class="font-extrabold text-xs text-slate-900 leading-none group-hover:text-brandBlue transition-colors">Play</h4>
+                        <p class="text-[10px] text-slate-400 font-bold leading-relaxed">Fun activities that spark joy.</p>
+                    </div>
+                    <!-- Grow -->
+                    <div class="flex flex-col items-center text-center space-y-2.5 group cursor-default">
+                        <div class="w-14 h-14 rounded-full bg-brandRed/10 text-brandRed flex items-center justify-center text-lg shadow-sm group-hover:scale-110 group-hover:bg-brandRed group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-child-reaching"></i>
+                        </div>
+                        <h4 class="font-extrabold text-xs text-slate-900 leading-none group-hover:text-brandRed transition-colors">Grow</h4>
+                        <p class="text-[10px] text-slate-400 font-bold leading-relaxed">Nurturing growth everyday.</p>
+                    </div>
+                    <!-- Care -->
+                    <div class="flex flex-col items-center text-center space-y-2.5 group cursor-default">
+                        <div class="w-14 h-14 rounded-full bg-brandYellow/10 text-brandYellow flex items-center justify-center text-lg shadow-sm group-hover:scale-110 group-hover:bg-brandYellow group-hover:text-white transition-all duration-300">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <h4 class="font-extrabold text-xs text-slate-900 leading-none group-hover:text-brandYellow transition-colors">Care</h4>
+                        <p class="text-[10px] text-slate-400 font-bold leading-relaxed">A safe and loving environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        2. ABOUT US SECTION (image_5aede1.png)
+        ================================== -->
+    <section id="about" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-xs font-black uppercase text-brandRed tracking-widest block">About Us</span>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900">
+                        Nurturing Little Minds, <br>
+                        Building <span class="text-brandBlue">Bright Futures.</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed font-bold">
+                        At R Play Kids, we believe every child is unique and full of potential. We provide a safe, joyful and stimulating environment where children learn, play and grow together.
+                    </p>
+
+                    <!-- Mission & Vision Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-6 bg-brandBgLight rounded-3xl border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                            <div class="w-10 h-10 rounded-full bg-brandPurple/10 text-brandPurple flex items-center justify-center mb-3 text-sm shadow-xs">
+                                <i class="fa-regular fa-heart animate-pulse"></i>
+                            </div>
+                            <h3 class="text-xs font-black text-slate-900">Our Mission</h3>
+                            <p class="text-[10px] text-slate-400 mt-2 leading-relaxed font-bold">To inspire young minds through play-based learning and holistic development.</p>
+                        </div>
+                        <div class="p-6 bg-brandBgLight rounded-3xl border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                            <div class="w-10 h-10 rounded-full bg-brandBlue/10 text-brandBlue flex items-center justify-center mb-3 text-sm shadow-xs">
+                                <i class="fa-regular fa-eye"></i>
+                            </div>
+                            <h3 class="text-xs font-black text-slate-900">Our Vision</h3>
+                            <p class="text-[10px] text-slate-400 mt-2 leading-relaxed font-bold">To be a trusted early learning community that shapes happy, confident learners.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Picture block -->
+                <div class="lg:col-span-6 relative reveal reveal-delay-200">
+                    <div class="relative w-full h-[440px] overflow-hidden rounded-[36px] border-8 border-white shadow-2xl bg-neutral-100 group">
+                        <!-- Playful children activity painting -->
+                        <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=800&auto=format&fit=crop&q=80" alt="Children drawing inside classroom" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700">
+                        
+                        <!-- Purple card overlapping badge -->
+                        <div class="absolute bottom-6 right-6 bg-brandPurple text-white rounded-3xl p-5 shadow-xl max-w-[170px] text-center rotate-3 hover:rotate-0 transition-transform cursor-default duration-300">
+                            <span class="text-[11px] font-black block leading-snug">A Place to Learn, Play and Grow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats counters -->
+            <div id="stats-section" class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 text-center reveal">
+                <div class="space-y-1">
+                    <span class="text-5xl font-black text-brandPurple block"><span class="counter" data-target="500">0</span>+</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-black">Happy Students</span>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-5xl font-black text-brandBlue block"><span class="counter" data-target="20">0</span>+</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-black">Expert Teachers</span>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-5xl font-black text-brandRed block"><span class="counter" data-target="30">0</span>+</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-black">Fun Activities</span>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-5xl font-black text-brandYellow block"><span class="counter" data-target="10">0</span>+</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-black">Years of Trust</span>
+                </div>
+            </div>
+
+            <!-- Core Values Segment -->
+            <div class="mt-24 reveal">
+                <h3 class="text-center font-black text-slate-900 text-sm mb-10 uppercase tracking-widest">
+                    Our Core Values
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Child-Centered -->
+                    <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 shadow-sm border-b-4 border-b-brandPurple text-center hover:-translate-y-2 transition-all duration-300 hover:shadow-md">
+                        <div class="text-3xl mb-3 animate-float-slow">👧</div>
+                        <h4 class="font-extrabold text-xs text-slate-900">Child-Centered</h4>
+                        <p class="text-[9px] text-slate-400 mt-2.5 font-bold leading-relaxed">We focus on each child's individual needs, strengths, and interests.</p>
+                    </div>
+                    <!-- Safe & Nurturing -->
+                    <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 shadow-sm border-b-4 border-b-brandRed text-center hover:-translate-y-2 transition-all duration-300 hover:shadow-md delay-75">
+                        <div class="text-3xl mb-3 animate-float-reverse">🛡️</div>
+                        <h4 class="font-extrabold text-xs text-slate-900">Safe & Nurturing</h4>
+                        <p class="text-[9px] text-slate-400 mt-2.5 font-bold leading-relaxed">We provide a secure, caring and inclusive atmosphere.</p>
+                    </div>
+                    <!-- Innovative Learning -->
+                    <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 shadow-sm border-b-4 border-b-brandBlue text-center hover:-translate-y-2 transition-all duration-300 hover:shadow-md delay-100">
+                        <div class="text-3xl mb-3 animate-float-slow">💡</div>
+                        <h4 class="font-extrabold text-xs text-slate-900">Innovative Learning</h4>
+                        <p class="text-[9px] text-slate-400 mt-2.5 font-bold leading-relaxed">We encourage curiosity, creativity and deep learning.</p>
+                    </div>
+                    <!-- Holistic Growth -->
+                    <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 shadow-sm border-b-4 border-b-green-400 text-center hover:-translate-y-2 transition-all duration-300 hover:shadow-md delay-150">
+                        <div class="text-3xl mb-3 animate-float-reverse">🌱</div>
+                        <h4 class="font-extrabold text-xs text-slate-900">Holistic Growth</h4>
+                        <p class="text-[9px] text-slate-400 mt-2.5 font-bold leading-relaxed">Supporting complete academic, social, physical growth.</p>
+                    </div>
+                    <!-- Strong Partnerships -->
+                    <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 shadow-sm border-b-4 border-b-brandYellow text-center hover:-translate-y-2 transition-all duration-300 hover:shadow-md delay-200">
+                        <div class="text-3xl mb-3 animate-float-slow">🤝</div>
+                        <h4 class="font-extrabold text-xs text-slate-900">Strong Partnerships</h4>
+                        <p class="text-[9px] text-slate-400 mt-2.5 font-bold leading-relaxed">Working closely together with school parents.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        3. ADMISSIONS SECTION (image_5aed9c.png)
+        ================================== -->
+    <section id="admissions" class="py-24 bg-brandBgLight border-t border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 reveal">
+                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-50 text-brandPurple tracking-wider shadow-xs">Admissions</span>
+                <h2 class="text-4xl font-extrabold text-slate-900 mt-3">A Great Beginning Starts <span class="text-brandRed">Here.</span></h2>
+                <div class="w-12 h-1 bg-brandRed rounded-full mx-auto mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column Landscape picture and banner open for admissions -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <p class="text-xs text-slate-500 font-bold leading-relaxed">
+                        We welcome you to be a part of the R Play Kids family. Give your child the best start to learn, play and grow in a safe and loving environment.
+                    </p>
+                    
+                    <div>
+                        <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-2xl bg-white border border-slate-150 shadow-sm">
+                            <span class="text-sm">🔔</span>
+                            <span class="text-[10px] font-black text-slate-600 uppercase tracking-wide">Open for Admissions - Academic Year 2026 - 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Classroom wide landscape block -->
+                    <div class="w-full aspect-[1.6/1] rounded-[32px] overflow-hidden shadow-xl border border-slate-200 group bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&auto=format&fit=crop&q=80" alt="Beautiful preschool classroom activity" class="w-full h-full object-cover group-hover:scale-102 transition-all duration-700">
+                    </div>
+                </div>
+
+                <!-- Right Column Enquiry Form Card inside white background -->
+                <div class="lg:col-span-5 bg-white p-8 rounded-[36px] shadow-2xl border border-slate-100 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center space-x-2.5 mb-2">
+                        <div class="w-9 h-9 rounded-full bg-brandPurple/10 text-brandPurple flex items-center justify-center text-xs font-black">📝</div>
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900 leading-none">Enquiry Form</h3>
+                            <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-wide block mt-1">Take the first step</span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleInquirySubmit(event)" class="space-y-4 mt-6">
+                        <div>
+                            <input type="text" id="inqParent" required placeholder="Parent's Name" class="w-full px-4.5 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        </div>
+                        <div>
+                            <input type="tel" id="inqPhone" required placeholder="Phone Number" class="w-full px-4.5 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        </div>
+                        <div>
+                            <input type="email" id="inqEmail" required placeholder="Email Address" class="w-full px-4.5 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        </div>
+                        <div>
+                            <input type="text" id="inqChild" required placeholder="Child's Name" class="w-full px-4.5 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        </div>
+                        <div>
+                            <select id="inqGrade" aria-label="Preferred Grade" class="w-full px-4.5 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-500 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                                <option>Preferred Grade</option>
+                                <option>Nursery (2-3 Yrs)</option>
+                                <option>Junior Kindergarten (3-4 Yrs)</option>
+                                <option>Senior Kindergarten (4-5 Yrs)</option>
+                                <option>Day Care (1-4 Yrs)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-brandPurple hover:bg-[#342da0] text-white font-black text-xs rounded-2xl shadow-lg hover:shadow-brandPurple/35 transition-all active:scale-95 duration-300">
+                            Submit Enquiry <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Steps flow chart row -->
+            <div class="mt-20 reveal">
+                <h4 class="text-center font-black text-slate-900 text-xs uppercase tracking-wider mb-8">Our Admission Process</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 text-center hover:scale-105 hover:shadow-lg transition-all duration-300">
+                        <span class="w-8 h-8 rounded-full bg-brandPurple/10 text-brandPurple font-black text-xs flex items-center justify-center mx-auto mb-2">01</span>
+                        <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Inquiry</h4>
+                        <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Fill out the inquiry form or contact us.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 text-center hover:scale-105 hover:shadow-lg transition-all duration-300" style="transition-delay: 50ms;">
+                        <span class="w-8 h-8 rounded-full bg-brandRed/10 text-brandRed font-black text-xs flex items-center justify-center mx-auto mb-2">02</span>
+                        <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Visit & Tour</h4>
+                        <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Schedule a visit to our campus.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 text-center hover:scale-105 hover:shadow-lg transition-all duration-300" style="transition-delay: 100ms;">
+                        <span class="w-8 h-8 rounded-full bg-brandBlue/10 text-brandBlue font-black text-xs flex items-center justify-center mx-auto mb-2">03</span>
+                        <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Application</h4>
+                        <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Complete the admission form.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 text-center hover:scale-105 hover:shadow-lg transition-all duration-300" style="transition-delay: 150ms;">
+                        <span class="w-8 h-8 rounded-full bg-green-500/10 text-green-600 font-black text-xs flex items-center justify-center mx-auto mb-2">04</span>
+                        <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Interaction</h4>
+                        <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">An interaction session with your child.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl border border-slate-100 text-center hover:scale-105 hover:shadow-lg transition-all duration-300" style="transition-delay: 200ms;">
+                        <span class="w-8 h-8 rounded-full bg-brandYellow/10 text-brandYellow font-black text-xs flex items-center justify-center mx-auto mb-2">05</span>
+                        <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Confirmation</h4>
+                        <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Welcome your child to R Play Kids!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        4. FACILITIES SECTION (image_5af51c.png)
+        ================================== -->
+    <section id="facilities" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <!-- Left Details -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-xs font-black uppercase text-brandPurple tracking-widest block">Facilities</span>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900">
+                        A Space Designed for <span class="text-brandBlue">Little Explorers.</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed font-bold">
+                        World-class facilities that ensure safety, comfort and endless opportunities for learning, play and growth.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="px-3.5 py-1.5 rounded-full text-[9px] font-bold text-brandPurple bg-[#EEF1FF] uppercase tracking-wider">Safe Environment</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-[9px] font-bold text-brandBlue bg-brandBlue/5 uppercase tracking-wider">Modern Infrastructure</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-[9px] font-bold text-brandRed bg-brandRed/5 uppercase tracking-wider">Happy Kids</span>
+                    </div>
+                </div>
+
+                <!-- Right Picture Overlay layout -->
+                <div class="lg:col-span-6 relative reveal" style="transition-delay: 200ms;">
+                    <div class="relative w-full h-[320px] overflow-hidden rounded-[36px] border-4 border-white shadow-2xl bg-slate-100 group">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=800&auto=format&fit=crop&q=80" alt="Cosy kid learning area space" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700">
+                        
+                        <!-- Overlay round dark badge -->
+                        <div class="absolute bottom-4 right-4 bg-indigo-900 text-white rounded-2xl p-4 shadow-lg max-w-[150px] text-center rotate-[-2deg]">
+                            <span class="text-[10px] font-black block leading-snug">Thoughtful Spaces for Bright Futures.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Facility Grid cards -->
+            <h3 class="text-center font-black text-slate-900 text-sm mb-8 uppercase tracking-widest reveal">Our Facilities</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <!-- Smart Classrooms -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-brandPurple/10 text-brandPurple flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-desktop text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Smart Classrooms</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Audio-visual learning tools for interactive education.</p>
+                </div>
+                <!-- Outdoor Play Area -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 50ms;">
+                    <div class="w-12 h-12 rounded-full bg-brandBlue/10 text-brandBlue flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-bicycle text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Outdoor Play Area</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Spacious play areas for physical activity and fun.</p>
+                </div>
+                <!-- Library & Reading -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-full bg-brandRed/10 text-brandRed flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-book text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Library & Reading Corner</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Stories to spark imagination and love for reading.</p>
+                </div>
+                <!-- Nutritious Cafeteria -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 150ms;">
+                    <div class="w-12 h-12 rounded-full bg-brandYellow/10 text-brandYellow flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-apple-whole text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Nutritious Cafeteria</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Healthy meal options for growing leaders.</p>
+                </div>
+                <!-- Safety & Security -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 rounded-full bg-green-500/10 text-green-600 flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-camera text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Safety & Security</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">CCTV and child-safe infrastructure.</p>
+                </div>
+                <!-- Infirmary -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 250ms;">
+                    <div class="w-12 h-12 rounded-full bg-pink-500/10 text-pink-600 flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-heart-pulse text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Infirmary</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Trained staff for immediate care.</p>
+                </div>
+                <!-- Activity & Art Room -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-full bg-[#E5F7FF] text-brandBlue flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-wand-magic text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Activity & Art Room</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Creative spaces for art, music, and dance.</p>
+                </div>
+                <!-- Transport Facility -->
+                <div class="bg-brandBgLight p-6 rounded-[28px] border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300" style="transition-delay: 350ms;">
+                    <div class="w-12 h-12 rounded-full bg-brandYellow/10 text-brandYellow flex items-center justify-center mx-auto text-lg mb-3 shadow-xs"><i class="fa-solid fa-bus text-xs"></i></div>
+                    <h4 class="font-extrabold text-[11px] text-slate-900">Transport Facility</h4>
+                    <p class="text-[8px] text-slate-400 mt-1.5 leading-tight font-bold">Safe transportation with GPS tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        5. ACTIVITIES SECTION (image_5af217.png)
+        ================================== -->
+    <section id="activities" class="py-24 bg-brandBgLight border-t border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <!-- Left Details -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-[10px] font-black uppercase bg-[#EEF1FF] text-brandPurple tracking-wider">Activities</span>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900">
+                        Learning is Fun When <br>We Do it <span class="text-brandRed">Together!</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed font-bold">
+                        Our activities help children explore their talents, build confidence and enjoy every moment of learning.
+                    </p>
+                </div>
+
+                <!-- Right Picture Overlay layout -->
+                <div class="lg:col-span-6 reveal" style="transition-delay: 200ms;">
+                    <div class="w-full h-[280px] overflow-hidden rounded-[36px] shadow-2xl border-4 border-white group bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&auto=format&fit=crop&q=80" alt="Painting activity image" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Activity Cards Row -->
+            <h3 class="text-center font-black text-slate-900 text-sm mb-8 uppercase tracking-widest reveal">Our Activities</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+                <!-- Art -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-slow">🎨</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Art & Craft</h4>
+                    </div>
+                </div>
+                <!-- Music -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-reverse">🎵</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Music & Dance</h4>
+                    </div>
+                </div>
+                <!-- Sports -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-slow">⚽</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Sports</h4>
+                    </div>
+                </div>
+                <!-- Story -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-reverse">📖</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Story Telling</h4>
+                    </div>
+                </div>
+                <!-- Science -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-slow">🔬</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Science Fun</h4>
+                    </div>
+                </div>
+                <!-- Drama -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-reverse">🎭</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Drama & Role Play</h4>
+                    </div>
+                </div>
+                <!-- Gardening -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-slow">🌱</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Gardening</h4>
+                    </div>
+                </div>
+                <!-- Brain Games -->
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center space-x-3.5 shadow-sm hover:scale-105 hover:shadow-md hover:border-brandPurple/30 transition-all duration-300">
+                    <span class="text-2xl animate-float-reverse">🧩</span>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-900 block leading-tight">Brain Games</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Mini Badges Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 reveal">
+                <div class="p-5 bg-white rounded-3xl border border-slate-100 text-center shadow-sm hover:-translate-y-1.5 hover:shadow-md transition-all">
+                    <h5 class="font-black text-[10px] text-slate-900">Skill Building</h5>
+                    <p class="text-[8px] text-slate-400 mt-1 font-bold leading-relaxed">Discover and develop new skills.</p>
+                </div>
+                <div class="p-5 bg-white rounded-3xl border border-slate-100 text-center shadow-sm hover:-translate-y-1.5 hover:shadow-md transition-all">
+                    <h5 class="font-black text-[10px] text-slate-900">Confidence</h5>
+                    <p class="text-[8px] text-slate-400 mt-1 font-bold leading-relaxed">Express, explore and shine.</p>
+                </div>
+                <div class="p-5 bg-white rounded-3xl border border-slate-100 text-center shadow-sm hover:-translate-y-1.5 hover:shadow-md transition-all">
+                    <h5 class="font-black text-[10px] text-slate-900">Teamwork</h5>
+                    <p class="text-[8px] text-slate-400 mt-1 font-bold leading-relaxed">Learn and grow together.</p>
+                </div>
+                <div class="p-5 bg-white rounded-3xl border border-slate-100 text-center shadow-sm hover:-translate-y-1.5 hover:shadow-md transition-all">
+                    <h5 class="font-black text-[10px] text-slate-900">Joyful Learning</h5>
+                    <p class="text-[8px] text-slate-400 mt-1 font-bold leading-relaxed">Fun filled experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        6. GALLERY SECTION (image_5b6238.png EXACTLY)
+        ================================== -->
+    <section id="gallery" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Heading layout with dynamic letters block -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+                <div class="lg:col-span-7 space-y-3 reveal">
+                    <span class="text-xs font-black uppercase text-brandPurple tracking-widest block">Our Gallery</span>
+                    <h2 class="text-4xl sm:text-5xl font-black text-slate-900 leading-[1.1]">
+                        Moments of Joy, <span class="text-brandBlue">Learning</span> & <br><span class="text-brandRed">Growth.</span>
+                    </h2>
+                    <div class="w-16 h-1 bg-brandRed rounded-full"></div>
+                    <p class="text-slate-500 text-xs mt-3 font-semibold">
+                        Happy moments and beautiful memories we create every day at R Play Kids.
+                    </p>
+                </div>
+
+                <!-- R-P-L-A-Y letters block row -->
+                <div class="lg:col-span-5 flex items-center justify-start lg:justify-end gap-3.5 relative reveal transition-delay-200">
+                    <!-- Decor Red pin dot -->
+                    <span class="absolute left-[-6px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-brandRed rounded-full border-2 border-white shadow-sm z-20"></span>
+                    
+                    <!-- Card R -->
+                    <div class="group relative w-14 h-18 sm:w-16 sm:h-20 rounded-[20px] overflow-hidden border-2 border-white shadow-lg hover:-translate-y-2 hover:rotate-2 transition-all duration-300">
+                        <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=150&auto=format&fit=crop&q=80" class="w-full h-full object-cover" title="R Play Kids Gallery - Children Learning" alt="Children in educational activity">
+                        <div class="absolute inset-0 bg-brandPurple/45 flex items-center justify-center font-black text-xl sm:text-2xl text-white select-none">R</div>
+                    </div>
+                    <!-- Card P -->
+                    <div class="group relative w-14 h-18 sm:w-16 sm:h-20 rounded-[20px] overflow-hidden border-2 border-white shadow-lg hover:-translate-y-2 hover:rotate-[-2deg] transition-all duration-300 transition-delay-50">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=150&auto=format&fit=crop&q=80" class="w-full h-full object-cover" title="R Play Kids Gallery - Play Activities" alt="Children playing together">
+                        <div class="absolute inset-0 bg-brandBlue/45 flex items-center justify-center font-black text-xl sm:text-2xl text-white select-none">P</div>
+                    </div>
+                    <!-- Card L -->
+                    <div class="group relative w-14 h-18 sm:w-16 sm:h-20 rounded-[20px] overflow-hidden border-2 border-white shadow-lg hover:-translate-y-2 hover:rotate-2 transition-all duration-300 transition-delay-100">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=150&auto=format&fit=crop&q=80" class="w-full h-full object-cover" title="R Play Kids Gallery - Learning Moments" alt="Children engaged in learning">
+                        <div class="absolute inset-0 bg-brandRed/45 flex items-center justify-center font-black text-xl sm:text-2xl text-white select-none">L</div>
+                    </div>
+                    <!-- Card A -->
+                    <div class="group relative w-14 h-18 sm:w-16 sm:h-20 rounded-[20px] overflow-hidden border-2 border-white shadow-lg hover:-translate-y-2 hover:rotate-[-2deg] transition-all duration-300 transition-delay-150">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=150&auto=format&fit=crop&q=80" class="w-full h-full object-cover" title="R Play Kids Gallery - Activities & Fun" alt="Children enjoying activities">
+                        <div class="absolute inset-0 bg-brandYellow/45 flex items-center justify-center font-black text-xl sm:text-2xl text-white select-none">A</div>
+                    </div>
+                    <!-- Card Y -->
+                    <div class="group relative w-14 h-18 sm:w-16 sm:h-20 rounded-[20px] overflow-hidden border-2 border-white shadow-lg hover:-translate-y-2 hover:rotate-2 transition-all duration-300 transition-delay-200">
+                        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=150&auto=format&fit=crop&q=80" class="w-full h-full object-cover" title="R Play Kids Gallery - Happy Moments" alt="Happy children at play">
+                        <div class="absolute inset-0 bg-green-500/45 flex items-center justify-center font-black text-xl sm:text-2xl text-white select-none">Y</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs with active Red Dot Indicator -->
+            <div class="relative flex flex-wrap gap-2.5 items-center justify-start mb-10 pb-2 reveal">
+                <button onclick="filterGallery('All')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-brandPurple text-white shadow-md hover:scale-105 active:scale-95 duration-200">
+                    All Photos
+                </button>
+                <button onclick="filterGallery('Classroom')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-[#EEF1FF] text-brandPurple border border-neutral-100 hover:bg-[#DCE1FF] hover:scale-105 active:scale-95 duration-200">
+                    Classroom
+                </button>
+                <button onclick="filterGallery('Activities')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-[#EEF1FF] text-brandPurple border border-neutral-100 hover:bg-[#DCE1FF] hover:scale-105 active:scale-95 duration-200">
+                    Activities
+                </button>
+                <button onclick="filterGallery('Events')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-[#EEF1FF] text-brandPurple border border-neutral-100 hover:bg-[#DCE1FF] hover:scale-105 active:scale-95 duration-200">
+                    Events
+                </button>
+                <button onclick="filterGallery('Celebrations')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-[#EEF1FF] text-brandPurple border border-neutral-100 hover:bg-[#DCE1FF] hover:scale-105 active:scale-95 duration-200">
+                    Celebrations
+                </button>
+                <button onclick="filterGallery('Outdoor')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-[#EEF1FF] text-brandPurple border border-neutral-100 hover:bg-[#DCE1FF] hover:scale-105 active:scale-95 duration-200">
+                    Outdoor Fun
+                </button>
+                
+                <!-- Active dot under filter buttons -->
+                <span id="active-dot-tracker" class="absolute bottom-[-10px] left-[45px] w-2.5 h-2.5 bg-brandRed rounded-full animate-ping"></span>
+            </div>
+
+            <!-- Double Columns: Left 6 Images / Right Lavender Box Uploader -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left 6 Photo Grid Columns -->
+                <div class="lg:col-span-8">
+                    <div id="photo-masonry" class="grid grid-cols-1 sm:grid-cols-3 gap-5 reveal">
+                        <!-- Instantiated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right Custom Lavender Box -->
+                <div class="lg:col-span-4 flex items-stretch reveal" style="transition-delay: 200ms;">
+                    <div id="dropzone" class="w-full bg-[#EEF1FF] p-8 rounded-[36px] border-2 border-dashed border-indigo-200 flex flex-col items-center justify-center text-center transition-all duration-300 hover:bg-[#e4e8ff] hover:border-brandPurple">
+                        <div class="w-16 h-16 bg-[#DCE1FF] text-brandPurple rounded-full flex items-center justify-center mb-5 shadow-xs animate-float-slow">
+                            <i id="upload-icon" class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-black text-slate-950 mb-2">Add Your Photos</h3>
+                        <p class="text-[11px] text-slate-500 max-w-[240px] leading-relaxed mb-6">
+                            Share special moments with us and be a part of our beautiful journey.
+                        </p>
+                        
+                        <div class="w-full border border-dashed border-indigo-200 rounded-2xl py-4 mb-6 bg-white/40 text-[10px] font-bold text-indigo-400">
+                            or drag & drop here
+                        </div>
+
+                        <label class="cursor-pointer w-full py-4 bg-brandPurple hover:bg-[#3d31aa] active:scale-95 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 duration-300">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Upload Photos</span>
+                            <input type="file" id="fileInput" accept="image/*" onchange="handleUserPhotoUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        7. TEACHERS SECTION (image_5aee73.png)
+        ================================== -->
+    <section id="teachers" class="py-24 bg-brandBgLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-4 reveal">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-50 text-brandPurple tracking-wider shadow-xs">Our Teachers</span>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mt-2">Guiding Minds, Inspiring <span class="text-brandPurple">Hearts</span></h2>
+                    <p class="text-slate-500 text-xs leading-relaxed font-semibold font-bold">
+                        Our dedicated team of educators brings warmth, expertise, and passion to every classroom.
+                    </p>
+                </div>
+
+                <!-- Right Picture Overlay layout -->
+                <div class="lg:col-span-7 reveal" style="transition-delay: 200ms;">
+                    <div class="w-full h-[280px] overflow-hidden rounded-[36px] shadow-xl border-2 border-white group bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80" alt="Teacher reading with children" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teachers Team list (image_5aee73.png) -->
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-extrabold text-slate-800 text-sm">Our Amazing Team</h3>
+                <button onclick="triggerToast('➕ Teacher application portal coming soon!')" class="px-4 py-2 bg-brandPurple text-white text-[10px] font-black rounded-xl hover:scale-105 active:scale-95 transition-transform flex items-center space-x-1 shadow-sm">
+                    <i class="fa-solid fa-user-plus text-[9px]"></i>
+                    <span>Add Teacher</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <!-- Priya Sharma -->
+                <div class="bg-pink-50/40 p-8 rounded-[32px] border border-pink-100/50 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-24 h-24 rounded-[28px] overflow-hidden mx-auto mb-4 border-4 border-white shadow-md group-hover:scale-105 transition-all bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80" alt="Priya Sharma" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-extrabold text-xs text-slate-900 leading-none">Priya Sharma</h4>
+                    <span class="text-[9px] text-brandPurple font-black uppercase mt-2.5 block tracking-wider">Early Years Educator</span>
+                    <div class="flex justify-center space-x-2.5 mt-5">
+                        <span onclick="triggerToast('🔗 Navigating to LinkedIn Profile...')" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate-400 hover:text-brandPurple hover:shadow-md cursor-pointer transition-all"><i class="fa-brands fa-linkedin-in text-[11px]"></i></span>
+                        <span onclick="triggerToast('💖 Loved Priya Sharma!')" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate-400 hover:text-brandRed hover:scale-110 hover:shadow-md cursor-pointer transition-all"><i class="fa-solid fa-heart text-[10px]"></i></span>
+                    </div>
+                </div>
+                <!-- Anita Verma -->
+                <div class="bg-green-50/40 p-8 rounded-[32px] border border-green-100/50 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group" style="transition-delay: 50ms;">
+                    <div class="w-24 h-24 rounded-[28px] overflow-hidden mx-auto mb-4 border-4 border-white shadow-md group-hover:scale-105 transition-all bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80" alt="Anita Verma" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-extrabold text-xs text-slate-900 leading-none">Anita Verma</h4>
+                    <span class="text-[9px] text-brandBlue font-black uppercase mt-2.5 block tracking-wider">Pre Primary Teacher</span>
+                    <div class="flex justify-center space-x-2.5 mt-5">
+                        <span onclick="triggerToast('🔗 Navigating to LinkedIn Profile...')" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate-400 hover:text-brandPurple hover:shadow-md cursor-pointer transition-all"><i class="fa-brands fa-linkedin-in text-[11px]"></i></span>
+                        <span onclick="triggerToast('💖 Loved Anita Verma!')" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate-400 hover:text-brandRed hover:scale-110 hover:shadow-md cursor-pointer transition-all"><i class="fa-solid fa-heart text-[10px]"></i></span>
+                    </div>
+                </div>
+                <!-- Sunita Rao -->
+                <div class="bg-yellow-50/40 p-8 rounded-[32px] border border-yellow-100/50 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group" style="transition-delay: 100ms;">
+                    <div class="w-24 h-24 rounded-[28px] overflow-hidden mx-auto mb-4 border-4 border-white shadow-md group-hover:scale-105 transition-all bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80" alt="Sunita Rao" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-extrabold text-xs text-slate-900 leading-none">Sunita Rao</h4>
+                    <span class="text-[9px] text-brandRed font-black uppercase mt-2.5 block tracking-wider">Primary Teacher</span>
+                    <div class="flex justify-center space-x-2.5 mt-5">
+                        <span onclick="triggerToast('🔗 Navigating to LinkedIn Profile...')" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate-400 hover:text-brandPurple hover:shadow-md cursor-pointer transition-all"><i class="fa-brands fa-linkedin-in text-[11px]"></i></span>
+                        <span onclick="triggerToast('💖 Loved Sunita Rao!')" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-slate-400 hover:text-brandRed hover:scale-110 hover:shadow-md cursor-pointer transition-all"><i class="fa-solid fa-heart text-[10px]"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center reveal">
+                <span class="inline-flex items-center space-x-2 px-5 py-2.5 bg-white border border-slate-100 rounded-full text-[10px] font-black text-brandPurple shadow-xs hover:scale-105 transition-transform cursor-default">
+                    <span>🌟</span>
+                    <span>Passionate Educators. Positive Impact.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        8. TESTIMONIALS SECTION (image_5aede1.png)
+        ================================== -->
+    <section id="testimonials" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16 reveal">
+                <span class="text-xs font-black uppercase text-brandRed tracking-widest block">What Parents Say</span>
+                <h2 class="text-4xl font-extrabold text-slate-900 mt-3">Trusted by Parents, <span class="text-brandBlue">Loved by Kids</span></h2>
+                <div class="w-12 h-1 bg-[#35B8FF] rounded-full mx-auto mt-3"></div>
+            </div>
+
+            <!-- Testimonials Grid Row matching image_5aede1.png -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 reveal">
+                <!-- quotes Priya S. -->
+                <div class="bg-white p-8 rounded-[32px] border border-slate-100 flex flex-col justify-between h-80 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="space-y-4">
+                        <span class="text-4xl text-brandPurple block leading-none">“</span>
+                        <p class="text-[10px] text-slate-500 italic leading-relaxed font-semibold">
+                            "R Play Kids has been a wonderful experience for our child. The teachers are caring and the environment is amazing. Our child has grown so much in confidence."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100/60">
+                        <div class="w-9 h-9 rounded-full overflow-hidden bg-brandPurple/10 border-2 border-white shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100" alt="Priya S." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Priya S.</h4>
+                            <div class="flex text-brandYellow text-[7px] mt-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- quotes Rahul M. -->
+                <div class="bg-white p-8 rounded-[32px] border border-slate-100 flex flex-col justify-between h-80 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 50ms;">
+                    <div class="space-y-4">
+                        <span class="text-4xl text-brandRed block leading-none">“</span>
+                        <p class="text-[10px] text-slate-500 italic leading-relaxed font-semibold">
+                            "We've seen so much growth in our child, both in learning and confidence. Highly recommended!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100/60">
+                        <div class="w-9 h-9 rounded-full overflow-hidden bg-brandRed/10 border-2 border-white shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Profile photo of Rahul M." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Rahul M.</h4>
+                            <div class="flex text-brandYellow text-[7px] mt-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- quotes Anita K. -->
+                <div class="bg-white p-8 rounded-[32px] border border-slate-100 flex flex-col justify-between h-80 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 delay-100">
+                    <div class="space-y-4">
+                        <span class="text-4xl text-brandBlue block leading-none">“</span>
+                        <p class="text-[10px] text-slate-500 italic leading-relaxed font-semibold">
+                            "A perfect blend of education and activities. Our child looks forward to school every day!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100/60">
+                        <div class="w-9 h-9 rounded-full overflow-hidden bg-brandBlue/10 border-2 border-white shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=100" alt="Profile photo of Anita K." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Anita K.</h4>
+                            <div class="flex text-brandYellow text-[7px] mt-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- quotes Vikram P. -->
+                <div class="bg-white p-8 rounded-[32px] border border-slate-100 flex flex-col justify-between h-80 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 delay-150">
+                    <div class="space-y-4">
+                        <span class="text-4xl text-brandYellow block leading-none">“</span>
+                        <p class="text-[10px] text-slate-500 italic leading-relaxed font-semibold">
+                            "Safe, supportive and nurturing environment. Best decision for our little one."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-4 border-t border-slate-100/60">
+                        <div class="w-9 h-9 rounded-full overflow-hidden bg-brandYellow/10 border-2 border-white shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100" alt="Profile photo of Vikram P." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 leading-none">Vikram P.</h4>
+                            <div class="flex text-brandYellow text-[7px] mt-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots indicator -->
+            <div class="flex space-x-2.5 justify-center mt-10 reveal">
+                <span class="w-6 h-2.5 rounded-full bg-brandPurple transition-all"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-200 hover:bg-slate-300 cursor-pointer"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-200 hover:bg-slate-300 cursor-pointer"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        * DYNAMIC MAGNETIC SANDBOX AREA
+        ================================== -->
+    <section class="py-16 bg-[#FAF9F6] border-t border-b border-indigo-100/40 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h3 class="text-sm font-black uppercase text-brandPurple tracking-widest mb-2">🎈 Play Area Sandbox</h3>
+            <h2 class="text-2xl font-black text-slate-900 mb-4">Magnetic Sticker Playground</h2>
+            <p class="text-xs text-slate-400 mb-8 max-w-md mx-auto">Click and drag these cute magnets around our dynamic playboard! Kids and parents love setting up layouts.</p>
+            
+            <!-- Sandbox Magnetic Board -->
+            <div id="sandbox-board" class="w-full h-80 rounded-[32px] bg-white border border-slate-200 shadow-inner relative overflow-hidden select-none cursor-crosshair">
+                <!-- Sandbox grid decor -->
+                <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-70"></div>
+                
+                <!-- Dynamic Stickers -->
+                <div id="stick-balloon" class="sticker absolute cursor-grab text-4xl select-none top-[15%] left-[10%]" draggable="true">🎈<i class="fa-solid fa-balloon ml-2"></i></div>
+                <div id="stick-star" class="sticker absolute cursor-grab text-4xl select-none top-[25%] left-[45%]" draggable="true">⭐</div>
+                <div id="stick-palette" class="sticker absolute cursor-grab text-4xl select-none top-[55%] left-[25%]" draggable="true">🎨</div>
+                <div id="stick-bear" class="sticker absolute cursor-grab text-4xl select-none top-[40%] left-[75%]" draggable="true">🧸</div>
+                <div id="stick-kite" class="sticker absolute cursor-grab text-4xl select-none top-[60%] left-[60%]" draggable="true">🪁</div>
+                <div id="stick-sun" class="sticker absolute cursor-grab text-4xl select-none top-[10%] left-[80%]" draggable="true">☀️</div>
+            </div>
+
+            <button onclick="resetSandbox()" class="mt-6 px-5 py-2.5 rounded-full text-[10px] font-black uppercase bg-[#EEF1FF] text-brandPurple border border-indigo-100 hover:bg-brandPurple hover:text-white transition-all shadow-xs">
+                Reset Playground <i class="fa-solid fa-rotate-left ml-1"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================================
+        9. CONTACT US SECTION (image_5aed9c.png)
+        ================================== -->
+    <section id="contact" class="py-24 bg-brandBgLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-4 reveal">
+                    <span class="text-xs font-black uppercase text-brandRed tracking-widest block">Get in Touch</span>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mt-2">We'd Love to Hear <span class="text-brandPurple">From You!</span></h2>
+                    <p class="text-slate-500 text-xs leading-relaxed font-semibold">
+                        Have questions or want to know more about R Play Kids? We're here to help!
+                    </p>
+                </div>
+
+                <!-- Right Picture Overlay layout -->
+                <div class="lg:col-span-7 reveal" style="transition-delay: 200ms;">
+                    <div class="w-full h-[320px] overflow-hidden rounded-[36px] shadow-xl border-2 border-white bg-slate-100 group">
+                        <!-- School building facade -->
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=900&auto=format&fit=crop&q=80" alt="Beautiful school building facade" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Division: Left Details / Right Message Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Details -->
+                <div class="lg:col-span-5 bg-white p-8 rounded-[36px] border border-slate-100 shadow-sm flex flex-col justify-between reveal">
+                    <h3 class="text-lg font-black text-slate-950 mb-6">Get in Touch</h3>
+                    <div class="space-y-5">
+                        <div class="flex items-center space-x-3.5 group">
+                            <span class="w-10 h-10 rounded-full bg-brandPurple/10 text-brandPurple flex items-center justify-center text-sm group-hover:scale-115 group-hover:bg-brandPurple group-hover:text-white transition-all duration-300"><i class="fa-solid fa-phone"></i></span>
+                            <div>
+                                <span class="text-[9px] font-bold text-slate-400 block uppercase">Call Us</span>
+                                <span class="font-extrabold text-xs text-slate-800">+91 12345 67890</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3.5 group">
+                            <span class="w-10 h-10 rounded-full bg-brandRed/10 text-brandRed flex items-center justify-center text-sm group-hover:scale-115 group-hover:bg-brandRed group-hover:text-white transition-all duration-300"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <span class="text-[9px] font-bold text-slate-400 block uppercase">Email Us</span>
+                                <span class="font-extrabold text-xs text-slate-800">info@rplaykids.com</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3.5 group">
+                            <span class="w-10 h-10 rounded-full bg-brandBlue/10 text-brandBlue flex items-center justify-center text-sm group-hover:scale-115 group-hover:bg-brandBlue group-hover:text-white transition-all duration-300"><i class="fa-solid fa-map-pin"></i></span>
+                            <div>
+                                <span class="text-[9px] font-bold text-slate-400 block uppercase">Visit Us</span>
+                                <span class="font-extrabold text-xs text-slate-800">123, Happy Lane, Kids City, India</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3.5 group">
+                            <span class="w-10 h-10 rounded-full bg-brandYellow/10 text-brandYellow flex items-center justify-center text-sm group-hover:scale-115 group-hover:bg-brandYellow group-hover:text-white transition-all duration-300"><i class="fa-solid fa-clock"></i></span>
+                            <div>
+                                <span class="text-[9px] font-bold text-slate-400 block uppercase">Office Hours</span>
+                                <span class="font-extrabold text-xs text-slate-800">Mon - Sat, 9:00 AM - 6:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right message form -->
+                <div class="lg:col-span-7 bg-white p-8 rounded-[36px] shadow-sm border border-slate-100 reveal transition-delay-200">
+                    <h3 class="text-base font-black text-slate-900 mb-1">Send Us a Message</h3>
+                    <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wide mb-6">Let's connect</p>
+
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" id="cntName" required placeholder="Your Name" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandBlue/40 transition-all">
+                            <input type="tel" id="cntPhone" required placeholder="Phone Number" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandBlue/40 transition-all">
+                        </div>
+                        <input type="email" id="cntEmail" required placeholder="Email Address" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandBlue/40 transition-all">
+                        <textarea id="cntMsg" rows="3" required placeholder="Your Message" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandBlue/40 transition-all"></textarea>
+                        
+                        <button type="submit" class="px-7 py-3.5 bg-brandPurple hover:bg-[#342da0] text-white font-black text-xs rounded-2xl shadow-lg hover:shadow-brandPurple/35 transition-all active:scale-95 duration-300">
+                            Send Message <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================
+        10. ENROL NOW SECTION (image_5af9bd.png)
+        ================================== -->
+    <section id="enrol" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left narrative info -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-50 text-brandPurple tracking-wider shadow-xs">A Bright Future Begins Here</span>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+                        Enrol Your Child Today, For a <span class="text-brandRed">Better Tomorrow</span>
+                    </h2>
+                    <p class="text-slate-500 text-xs leading-relaxed font-bold">
+                        Give your child the best start in a nurturing, safe and joyful learning environment.
+                    </p>
+
+                    <!-- Row badges -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-brandBgLight rounded-2xl border border-slate-100 text-center hover:shadow-md transition-shadow">
+                            <span class="text-2xl animate-float-slow">🛡️</span>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 mt-1">Safe & Secure</h4>
+                        </div>
+                        <div class="p-4 bg-brandBgLight rounded-2xl border border-slate-100 text-center hover:shadow-md transition-shadow">
+                            <span class="text-2xl animate-float-reverse">📚</span>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 mt-1">Quality Education</h4>
+                        </div>
+                        <div class="p-4 bg-brandBgLight rounded-2xl border border-slate-100 text-center hover:shadow-md transition-shadow">
+                            <span class="text-2xl animate-float-slow">👩‍🏫</span>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 mt-1">Experienced Faculty</h4>
+                        </div>
+                        <div class="p-4 bg-brandBgLight rounded-2xl border border-slate-100 text-center hover:shadow-md transition-shadow">
+                            <span class="text-2xl animate-float-reverse">🌱</span>
+                            <h4 class="font-extrabold text-[10px] text-slate-900 mt-1">Holistic Development</h4>
+                        </div>
+                    </div>
+
+                    <!-- Indian Kid portrait holding book -->
+                    <div class="relative w-full aspect-[1.5/1] rounded-[32px] overflow-hidden shadow-2xl border border-slate-200 group bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&auto=format&fit=crop&q=80" alt="Beautiful Indian kid portrait with book" class="w-full h-full object-cover group-hover:scale-102 transition-all duration-700">
+                        <span class="absolute bottom-4 left-4 bg-brandPurple text-white px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-wider shadow-lg animate-pulse-glow">
+                            ⭐ Limited Seats Available!
+                        </span>
+                    </div>
+                </div>
+
+                 <!-- Right Quick Enrollment Form layout -->
+                 <!-- Note: moved inline style to external CSS class 'reveal-delay-200'.
+                     Ensure your external stylesheet defines .reveal-delay-200 { transition-delay: 200ms; }
+                     and is linked in the document head. -->
+                 <div class="lg:col-span-7 bg-white p-8 rounded-[36px] shadow-2xl border border-slate-100 reveal reveal-delay-200">
+                    <div class="flex items-center space-x-2.5 mb-2">
+                        <div class="w-9 h-9 rounded-full bg-brandPurple/10 text-brandPurple flex items-center justify-center text-xs font-black">🎓</div>
+                        <div>
+                            <h3 class="text-base font-black text-slate-900 leading-none">Enrollment Form</h3>
+                            <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-wide block mt-1">Quick & Easy</span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleEnrolSubmit(event)" class="space-y-4 mt-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" id="enrChild" required placeholder="Child's Full Name" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                            <input type="text" id="enrParent" required placeholder="Parent's Name" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="tel" id="enrPhone" required placeholder="Phone Number" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                            <input type="email" id="enrEmail" required placeholder="Email Address" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label for="enrDob" class="sr-only">Date of Birth</label>
+                            <input type="date" id="enrDob" required title="Child's Date of Birth" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-400 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                            <label for="enrClass" class="sr-only">Select Class</label>
+                            <select id="enrClass" required title="Select Class" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs text-slate-500 focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                                <option value="" disabled selected>Select Class</option>
+                                <option>Nursery (2-3 Yrs)</option>
+                                <option>Junior Kindergarten (3-4 Yrs)</option>
+                                <option>Senior Kindergarten (4-5 Yrs)</option>
+                                <option>Day Care (1-4 Yrs)</option>
+                            </select>
+                        </div>
+                        <input type="text" id="enrMsg" placeholder="Additional Message (Optional)" class="w-full px-4 py-3.5 rounded-2xl bg-brandBgLight border-none outline-none text-xs focus:ring-2 focus:ring-brandPurple/40 transition-all">
+                        
+                        <!-- Document upload block trigger -->
+                        <div onclick="attachMockCertificate()" class="cursor-pointer py-4 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 flex items-center justify-center text-[10px] text-brandPurple font-black hover:bg-indigo-50 hover:border-brandPurple transition-all">
+                            <span id="docBadge">📁 Upload Documents (Optional)</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-brandPurple hover:bg-[#342da0] text-white font-black text-xs rounded-2xl shadow-lg hover:shadow-brandPurple/35 transition-all active:scale-95 duration-300">
+                            Submit Enrolment <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Steps flow charts bottom row -->
+            <div class="mt-16 bg-brandBgLight p-6 rounded-3xl border border-slate-100 reveal">
+                <h4 class="text-center font-black text-slate-900 text-xs mb-4">Simple Steps to Enrol Your Child</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-center">
+                    <div class="text-[10px] font-bold text-slate-700 bg-white py-3 px-4 rounded-xl shadow-sm hover:scale-102 transition-all">1. Fill Enrollment Form</div>
+                    <div class="text-[10px] font-bold text-slate-700 bg-white py-3 px-4 rounded-xl shadow-sm hover:scale-102 transition-all">2. Upload Required Documents</div>
+                    <div class="text-[10px] font-bold text-slate-700 bg-white py-3 px-4 rounded-xl shadow-sm hover:scale-102 transition-all">3. Our Team Reviews</div>
+                    <div class="text-[10px] font-bold text-slate-700 bg-white py-3 px-4 rounded-xl shadow-sm hover:scale-102 transition-all">4. Confirmation & Welcome!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Video Tour Modal Portal -->
+        <!-- Virtual Video Tour Modal Portal (Local Video) -->
+    <div id="videoModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="relative max-w-5xl w-full aspect-video rounded-[32px] overflow-hidden bg-black shadow-2xl mx-4">
+            <button onclick="closeHeroVideo()" 
+                    class="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center text-2xl font-bold">
+                ✕
+            </button>
+            <video id="videoPlayer" class="w-full h-full" controls autoplay muted>
+                <source src="videos/school-tour.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- ==================================
+        FOOTER SECTION
+        ================================== -->
+    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-3xl animate-float-slow">🪁</span>
+                        <div>
+                            <span class="text-base font-black text-white block">R PLAY KIDS</span>
+                            <span class="text-[9px] tracking-wider uppercase text-brandBlue block font-black">Learn • Play • Grow</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed text-[10px]">
+                        Nurturing bright minds, building bright futures with interactive models.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-black text-xs mb-3 uppercase tracking-wider text-brandRed">Navigation</h4>
+                    <ul class="space-y-2 text-[11px]">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#admissions" class="hover:text-white transition-colors">Admissions</a></li>
+                        <li><a href="#facilities" class="hover:text-white transition-colors">Facilities</a></li>
+                        <li><a href="#activities" class="hover:text-white transition-colors">Activities</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-black text-xs mb-3 uppercase tracking-wider text-brandBlue">Resources</h4>
+                    <ul class="space-y-2 text-[11px]">
+                        <li><span class="cursor-pointer hover:text-white transition-colors">Curriculum Guide</span></li>
+                        <li><span class="cursor-pointer hover:text-white transition-colors">Emergency Codes</span></li>
+                        <li><span class="cursor-pointer hover:text-white transition-colors">Bus safety tracks</span></li>
+                        <li><span class="cursor-pointer hover:text-white transition-colors">Term Schedule Sheet</span></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-black text-xs uppercase tracking-wider text-brandYellow">Lobby Desk</h4>
+                    <p class="text-slate-400 leading-relaxed text-[11px]">
+                        🏫 123, Happy Lane, Kids City, India<br>
+                        📞 +91 12345 67890<br>
+                        info@rplaykids.com
+                    </p>
+                    <div class="flex space-x-3 text-[11px] text-brandBlue font-bold">
+                        <span class="cursor-pointer hover:underline">Instagram</span>
+                        <span class="cursor-pointer hover:underline">Facebook</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500">
+                <p>© 2026 R PLAY KIDS Preschool Nursery. All Rights Reserved.</p>
+                <a href="#home" class="mt-4 sm:mt-0 px-4 py-2.5 rounded-full bg-brandPurple hover:bg-[#3d31aa] text-white flex items-center space-x-1 shadow-md font-black text-[9px] hover:scale-105 active:scale-95 transition-all">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    <span>Back To Top</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================================
+        INTERACTIVE ENGINE
+        ================================== -->
+    <script>
+        // High fidelity database matching precisely the layouts from image_5b6238.png
+        const GALLERY_ITEMS = [
+            { id: 1, url: 'https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=800&auto=format&fit=crop&q=80', category: 'Classroom', title: 'Classroom Learning' },
+            { id: 2, url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&auto=format&fit=crop&q=80', category: 'Events', title: 'Annual Day' },
+            { id: 3, url: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=800&auto=format&fit=crop&q=80', category: 'Activities', title: 'Nature Activity' },
+            { id: 4, url: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&auto=format&fit=crop&q=80', category: 'Classroom', title: 'Art & Craft' },
+            { id: 5, url: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=800&auto=format&fit=crop&q=80', category: 'Outdoor', title: 'Outdoor Fun' },
+            { id: 6, url: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=800&auto=format&fit=crop&q=80', category: 'Celebrations', title: 'Celebrations' }
+        ];
+
+        let activeFilter = 'All';
+        let documentsAttached = false;
+
+        window.onload = function() {
+            renderGalleryGrid();
+            initRevealAnimation();
+            initStatsCounterObserver();
+            initDragAndDrop();
+            initBubbleCanvas();
+            initStickerSandbox();
+        };
+
+        // Scroll Reveal System using Intersection Observer
+        function initRevealAnimation() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(rev => observer.observe(rev));
+        }
+
+        // Stats counter animation trigger
+        function initStatsCounterObserver() {
+            const statsSection = document.getElementById('stats-section');
+            const counters = document.querySelectorAll('.counter');
+            
+            const statsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        counters.forEach(counter => {
+                            const target = parseInt(counter.getAttribute('data-target'));
+                            let current = 0;
+                            const increment = Math.ceil(target / 50);
+                            const interval = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    counter.innerText = target;
+                                    clearInterval(interval);
+                                } else {
+                                    counter.innerText = current;
+                                }
+                            }, 30);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            if (statsSection) statsObserver.observe(statsSection);
+        }
+
+        // Render gallery grid
+        function renderGalleryGrid() {
+            const container = document.getElementById('photo-masonry');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const filtered = GALLERY_ITEMS.filter(item => {
+                if (activeFilter === 'All') return true;
+                return item.category.toLowerCase() === activeFilter.toLowerCase();
+            });
+
+            filtered.forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'group relative aspect-[4/3] rounded-[24px] overflow-hidden shadow-md border-2 border-white transition-all duration-300 hover:scale-[1.03] hover:shadow-xl reveal active';
+                card.innerHTML = `
+                    <img src="${photo.url}" alt="${photo.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                    
+                    <!-- Title label at bottom -->
+                    <div class="absolute bottom-3.5 left-4 z-10 bg-black/30 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/20">
+                        <span class="text-white font-extrabold text-[9px] sm:text-[10px] tracking-wide">${photo.title}</span>
+                    </div>
+
+                    <!-- Heart Like button -->
+                    <button onclick="handleLike(event)" class="absolute top-3 right-3 z-15 w-8 h-8 rounded-full bg-white/95 flex items-center justify-center text-slate-400 hover:text-brandRed transition-colors shadow-sm active:scale-95 duration-200">
+                        <i class="fa-solid fa-heart text-xs"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Filter trigger
+        function filterGallery(category) {
+            activeFilter = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Align ping tracker dot relative to the active button clicked
+            const activeDot = document.getElementById('active-dot-tracker');
+            
+            buttons.forEach(btn => {
+                if(btn.innerText.includes(category)) {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-brandPurple text-white shadow-md hover:scale-105 active:scale-95 duration-200';
+                    
+                    // Reposition tracking ping element under this button
+                    const btnRect = btn.getBoundingClientRect();
+                    const containerRect = btn.parentElement.getBoundingClientRect();
+                    activeDot.style.left = `${btnRect.left - containerRect.left + (btnRect.width/2) - 5}px`;
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 bg-[#EEF1FF] text-brandPurple border border-neutral-100 hover:bg-[#DCE1FF] hover:scale-105 active:scale-95 duration-200';
+                }
+            });
+            renderGalleryGrid();
+        }
+
+        // Drag and drop events setup for parents uploader
+        function initDragAndDrop() {
+            const dropzone = document.getElementById('dropzone');
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('bg-[#d6daff]', 'border-brandPurple');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('bg-[#d6daff]', 'border-brandPurple');
+                }, false);
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if(files.length) {
+                    processUploadedFile(files[0]);
+                }
+            });
+        }
+
+        // Handle user uploaded photo
+        function handleUserPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) processUploadedFile(file);
+        }
+
+        // Upload handler
+        function processUploadedFile(file) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                GALLERY_ITEMS.unshift({
+                    id: Date.now(),
+                    url: reader.result,
+                    category: 'Classroom',
+                    title: 'Uploaded Memory'
+                });
+                renderGalleryGrid();
+                triggerToast('📸 Photo successfully uploaded and added to the grid!');
+                triggerConfetti();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Bubble Canvas background simulation logic
+        function initBubbleCanvas() {
+            const canvas = document.getElementById('bubble-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = canvas.parentElement.offsetHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = canvas.parentElement.offsetHeight;
+            });
+
+            const bubbles = [];
+            const colors = ['#4B3CC4', '#35B8FF', '#FF4D5A', '#FFB22C'];
+
+            for(let i = 0; i < 20; i++) {
+                bubbles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height + height,
+                    radius: Math.random() * 15 + 5,
+                    speed: Math.random() * 1 + 0.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: Math.random() * 0.15 + 0.05
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                bubbles.forEach(b => {
+                    b.y -= b.speed;
+                    if (b.y < -b.radius) {
+                        b.y = height + b.radius;
+                        b.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = b.color;
+                    ctx.globalAlpha = b.opacity;
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1.0;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Sandbox drag magnet stickers physics
+        function initStickerSandbox() {
+            const board = document.getElementById('sandbox-board');
+            const stickers = document.querySelectorAll('.sticker');
+
+            stickers.forEach(sticker => {
+                sticker.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', sticker.id);
+                    // Add slight rotation during drag
+                    sticker.style.transform = 'scale(1.2) rotate(8deg)';
+                });
+
+                sticker.addEventListener('dragend', () => {
+                    sticker.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+
+            board.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+
+            board.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const id = e.dataTransfer.getData('text');
+                const sticker = document.getElementById(id);
+                if (sticker) {
+                    const rect = board.getBoundingClientRect();
+                    const x = e.clientX - rect.left - 18;
+                    const y = e.clientY - rect.top - 18;
+                    sticker.style.left = `${Math.max(0, Math.min(x, rect.width - 40))}px`;
+                    sticker.style.top = `${Math.max(0, Math.min(y, rect.height - 40))}px`;
+                    triggerToast('🧸 Sticker relocated on the magnetic playboard!');
+                }
+            });
+        }
+
+        function resetSandbox() {
+            const stickBalloon = document.getElementById('stick-balloon');
+            const stickStar = document.getElementById('stick-star');
+            const stickPalette = document.getElementById('stick-palette');
+            const stickBear = document.getElementById('stick-bear');
+            const stickKite = document.getElementById('stick-kite');
+            const stickSun = document.getElementById('stick-sun');
+
+            stickBalloon.style.top = '15%'; stickBalloon.style.left = '10%';
+            stickStar.style.top = '25%'; stickStar.style.left = '45%';
+            stickPalette.style.top = '55%'; stickPalette.style.left = '25%';
+            stickBear.style.top = '40%'; stickBear.style.left = '75%';
+            stickKite.style.top = '60%'; stickKite.style.left = '60%';
+            stickSun.style.top = '10%'; stickSun.style.left = '80%';
+            triggerToast('🔄 Magnetic Sandbox reset to default positions.');
+        }
+
+        // Live Celebratory Confetti Generator
+        function triggerConfetti() {
+            const container = document.getElementById('confetti-container');
+            if(!container) return;
+            container.innerHTML = '';
+            
+            const colors = ['#4B3CC4', '#35B8FF', '#FF4D5A', '#FFB22C', '#10b981'];
+            
+            for(let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'absolute w-2 h-2 rounded-xs animate-bounce';
+                conf.style.left = `${Math.random() * 100}%`;
+                conf.style.top = `-20px`;
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                // Falling physics simulation using timeouts
+                const speed = Math.random() * 3 + 2;
+                const wind = (Math.random() - 0.5) * 2;
+                let currentY = -20;
+                let currentX = Math.random() * window.innerWidth;
+                
+                const fall = setInterval(() => {
+                    currentY += speed;
+                    currentX += wind;
+                    conf.style.top = `${currentY}px`;
+                    conf.style.left = `${currentX}px`;
+                    
+                    if (currentY > window.innerHeight) {
+                        clearInterval(fall);
+                        conf.remove();
+                    }
+                }, 16);
+
+                container.appendChild(conf);
+            }
+        }
+
+        // UI trigger utilities
+        function triggerToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.innerText = msg;
+            toast.classList.remove('hidden');
+            toast.classList.remove('translate-y-10');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-10');
+                setTimeout(() => { toast.classList.add('hidden'); }, 300);
+            }, 3500);
+        }
+
+                function playHeroVideo() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('videoPlayer');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); }, 50);
+            
+            video.currentTime = 0;
+            video.play().catch(() => {});
+            triggerToast('🎬 Playing School Tour Video...');
+        }
+
+        function closeHeroVideo() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('videoPlayer');
+            
+            video.pause();
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                video.currentTime = 0;
+            }, 300);
+        }
+
+        
+        // Handle profile ratings
+        function handleLike(event) {
+            event.stopPropagation();
+            const heart = event.currentTarget.querySelector('i');
+            heart.classList.toggle('text-brandRed');
+            heart.classList.toggle('fa-solid');
+            triggerToast('❤️ Added to parents list of loved moments!');
+        }
+
+        function attachMockCertificate() {
+            documentsAttached = true;
+            document.getElementById('docBadge').innerText = '✔️ Birth Certificate Attached';
+            triggerToast('📁 Birth certificate mapped to enrollment files.');
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = drawer.classList.toggle('hidden');
+            if (isHidden) {
+                icon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-xl';
+            }
+        }
+
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            triggerToast('🌟 Inquiry registered successfully!');
+            triggerConfetti();
+            event.target.reset();
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            triggerToast('✉️ Message sent to school admissions lobby!');
+            triggerConfetti();
+            event.target.reset();
+        }
+
+        function handleEnrolSubmit(event) {
+            event.preventDefault();
+            triggerToast('🏆 Admission Enrolled! Login link sent to whatsapp.');
+            triggerConfetti();
+            event.target.reset();
+            document.getElementById('docBadge').innerText = '📁 Upload Documents (Optional)';
+        }
+    </script>
+</body>
+</html>
